@@ -6,6 +6,7 @@ using namespace std;
 #include "members-results.h"
 #include "file_member.h"
 #include "filter.h"
+#include "sort.h"
 #include "constants.h"
 
 // вывод времени в формате чч:мм:сс
@@ -51,11 +52,12 @@ int main()
             output(results[i]);
         }
 
-        /********** выбор способа отбора **********/
+        /********** меню **********/
         bool (*check_function)(members_results*) = NULL;
-        cout << "Выберите способ фильтрации:\n";
+        cout << "Выберите действие:\n";
         cout << "1) участники из клуба \"Спартак\"\n";
         cout << "2) участники с результатом лучше 2:50:00\n";
+        cout << "3) сортировка\n";
         cout << "Введите номер пункта: ";
         int item = 0;
         cin >> item;
@@ -70,6 +72,42 @@ int main()
             check_function = check_members_results_by_time;
             cout << "***** Результат лучше 2:50:00 *****\n\n";
             break;
+        case 3:
+        {
+            sort_function sort_functions[] = { bubble_sort, quick_sort };
+            compare_function compare_functions[] = { compare_by_time, compare_by_club };
+
+            int sort_item = 0;
+            cout << "Метод сортировки:\n";
+            cout << "1) сортировка обменом (Bubble sort)\n";
+            cout << "2) быстрая сортировка (Quick sort)\n";
+            cout << "Введите номер: ";
+            cin >> sort_item;
+
+            int compare_item = 0;
+            cout << "\nКритерий сортировки:\n";
+            cout << "1) по возрастанию времени забега\n";
+            cout << "2) по клубу, затем по фамилии\n";
+            cout << "Введите номер: ";
+            cin >> compare_item;
+            cout << '\n';
+
+            if (sort_item < 1 || sort_item > 2 || compare_item < 1 || compare_item > 2)
+            {
+                cout << "Нет такого пункта меню\n";
+                break;
+            }
+            sort_function sort = sort_functions[sort_item - 1];
+            compare_function compare = compare_functions[compare_item - 1];
+            sort(results, size, compare);
+
+            cout << "***** Отсортированный список *****\n\n";
+            for (int i = 0; i < size; i++)
+            {
+                output(results[i]);
+            }
+            break;
+        }
         default:
             cout << "Нет такого пункта меню\n";
         }
