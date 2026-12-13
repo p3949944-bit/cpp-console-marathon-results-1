@@ -5,7 +5,34 @@ using namespace std;
 
 #include "members-results.h"
 #include "file_member.h"
+#include "filter.h"
 #include "constants.h"
+
+// вывод времени в формате чч:мм:сс
+void output_time(int hours, int minutes, int seconds)
+{
+    cout << setfill('0') << setw(2) << hours << ':'
+        << setw(2) << minutes << ':'
+        << setw(2) << seconds << '\n';
+}
+
+// вывод одного участника
+void output(members_results* element)
+{
+    cout << "Номер...........: " << element->number << '\n';
+    cout << "Участник........: " << element->member.last_name << " "
+        << element->member.first_name[0] << ". "
+        << element->member.middle_name[0] << ".\n";
+    cout << "Клуб............: " << element->club << '\n';
+    cout << "Старт...........: ";
+    output_time(element->start.hours, element->start.minutes, element->start.seconds);
+    cout << "Финиш...........: ";
+    output_time(element->finish.hours, element->finish.minutes, element->finish.seconds);
+    int result = get_result(element);
+    cout << "Результат.......: ";
+    output_time(result / 3600, result / 60 % 60, result % 60);
+    cout << '\n';
+}
 
 int main()
 {
@@ -21,41 +48,42 @@ int main()
         cout << "***** Результаты марафона *****\n\n";
         for (int i = 0; i < size; i++)
         {
-            cout << "Номер...........: ";
-            cout << results[i]->number;
-            cout << '\n';
-            cout << "Участник........: ";
-            cout << results[i]->member.last_name << " ";
-            cout << results[i]->member.first_name[0] << ". ";
-            cout << results[i]->member.middle_name[0] << ".";
-            cout << '\n';
-            cout << "Клуб............: ";
-            cout << results[i]->club;
-            cout << '\n';
-            cout << "Старт...........: ";
-            cout << setw(2) << setfill('0') << results[i]->start.hours << ':';
-            cout << setw(2) << setfill('0') << results[i]->start.minutes << ':';
-            cout << setw(2) << setfill('0') << results[i]->start.seconds;
-            cout << '\n';
-            cout << "Финиш...........: ";
-            cout << setw(2) << setfill('0') << results[i]->finish.hours << ':';
-            cout << setw(2) << setfill('0') << results[i]->finish.minutes << ':';
-            cout << setw(2) << setfill('0') << results[i]->finish.seconds;
-            cout << '\n';
-            int start = results[i]->start.hours * 3600
-                + results[i]->start.minutes * 60
-                + results[i]->start.seconds;
-            int finish = results[i]->finish.hours * 3600
-                + results[i]->finish.minutes * 60
-                + results[i]->finish.seconds;
-            int time = finish - start;
-            cout << "Результат.......: ";
-            cout << setw(2) << setfill('0') << time / 3600 << ':';
-            cout << setw(2) << setfill('0') << time / 60 % 60 << ':';
-            cout << setw(2) << setfill('0') << time % 60;
-            cout << '\n';
-            cout << '\n';
+            output(results[i]);
         }
+
+        /********** выбор способа отбора **********/
+        bool (*check_function)(members_results*) = NULL;
+        cout << "Выберите способ фильтрации:\n";
+        cout << "1) участники из клуба \"Спартак\"\n";
+        cout << "2) участники с результатом лучше 2:50:00\n";
+        cout << "Введите номер пункта: ";
+        int item = 0;
+        cin >> item;
+        cout << '\n';
+        switch (item)
+        {
+        case 1:
+            check_function = check_members_results_by_club;
+            cout << "***** Участники из клуба \"Спартак\" *****\n\n";
+            break;
+        case 2:
+            check_function = check_members_results_by_time;
+            cout << "***** Результат лучше 2:50:00 *****\n\n";
+            break;
+        default:
+            cout << "Нет такого пункта меню\n";
+        }
+        if (check_function)
+        {
+            int result_size;
+            members_results** filtered = filter(results, size, check_function, result_size);
+            for (int i = 0; i < result_size; i++)
+            {
+                output(filtered[i]);
+            }
+            delete[] filtered;
+        }
+
         for (int i = 0; i < size; i++)
         {
             delete results[i];
