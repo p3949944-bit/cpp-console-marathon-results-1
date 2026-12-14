@@ -1,17 +1,15 @@
 #include "sort.h"
-#include "filter.h" // get_result
+#include "filter.h"  
 
 #include <cstring>
 
-// меняет местами два указателя
 void swap_items(members_results*& first, members_results*& second)
 {
     members_results* tmp = first;
     first = second;
     second = tmp;
 }
-
-// сортировка обменом
+ 
 void bubble_sort(members_results* array[], int size, compare_function compare)
 {
     for (int i = 0; i < size - 1; i++)
@@ -26,7 +24,7 @@ void bubble_sort(members_results* array[], int size, compare_function compare)
     }
 }
 
-// быстрая сортировка
+// ГЎГ»Г±ГІГ°Г Гї Г±Г®Г°ГІГЁГ°Г®ГўГЄГ 
 void quick_sort(members_results* array[], int size, compare_function compare)
 {
     if (size < 2)
@@ -57,13 +55,12 @@ void quick_sort(members_results* array[], int size, compare_function compare)
     quick_sort(array + left, size - left, compare);
 }
 
-// по возрастанию времени забега
+ 
 int compare_by_time(members_results* first, members_results* second)
 {
     return get_result(first) - get_result(second);
 }
-
-// по названию клуба, в одном клубе - по фамилии
+ 
 int compare_by_club(members_results* first, members_results* second)
 {
     int result = strcmp(first->club, second->club);
