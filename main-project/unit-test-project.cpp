@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "CppUnitTest.h"
-
+#include "../main-project/processing.h"
+#include "../main-project/member-results.h"
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace unittestproject

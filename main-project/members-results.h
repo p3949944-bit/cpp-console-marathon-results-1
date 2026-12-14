@@ -1,4 +1,4 @@
- #ifndef MEMBER_RESULTS_H
+#ifndef MEMBER_RESULTS_H
 #define MEMBER_RESULTS_H
 
 #include "constants.h"
@@ -17,7 +17,7 @@ struct person
     char middle_name[MAX_STRING_SIZE];
 };
 
-struct maraton_results
+struct members_results
 {
     int number;                  
     person member;          

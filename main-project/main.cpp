@@ -1,15 +1,12 @@
 #include <iostream>
 #include <iomanip>
-
 using namespace std;
-
 #include "members-results.h"
 #include "file_member.h"
 #include "filter.h"
 #include "sort.h"
 #include "constants.h"
 
-// вывод времени в формате чч:мм:сс
 void output_time(int hours, int minutes, int seconds)
 {
     cout << setfill('0') << setw(2) << hours << ':'
@@ -17,7 +14,6 @@ void output_time(int hours, int minutes, int seconds)
         << setw(2) << seconds << '\n';
 }
 
-// вывод одного участника
 void output(members_results* element)
 {
     cout << "Номер...........: " << element->number << '\n';
