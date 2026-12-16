@@ -1,3 +1,4 @@
+ 
 #include "file_member.h"
 #include "constants.h"
 
@@ -38,7 +39,11 @@ void read(const char* file_name, members_results* array[], int& size)
             item->start = convert(tmp_buffer);
             file >> tmp_buffer;
             item->finish = convert(tmp_buffer);
+ 
             file >> std::ws;   
+ 
+            file >> std::ws;
+ 
             file.getline(item->club, MAX_STRING_SIZE);
             array[size++] = item;
         }
@@ -48,4 +53,9 @@ void read(const char* file_name, members_results* array[], int& size)
     {
         throw "Ошибка открытия файла";
     }
+ 
 }
+ 
+}
+ 
+ 

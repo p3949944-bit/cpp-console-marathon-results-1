@@ -5,4 +5,8 @@
 
 void read(const char* file_name, members_results* array[], int& size);
 
+ 
+ 
 #endif
+ 
+ 

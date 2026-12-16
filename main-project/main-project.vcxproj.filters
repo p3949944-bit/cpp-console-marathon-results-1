@@ -15,6 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+ 
     <ClCompile Include="main.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -41,6 +42,18 @@
       <Filter>Исходные файлы</Filter>
     </ClInclude>
     <ClInclude Include="members-results.h">
+ 
+    <ClInclude Include="members-results.h">
+      <Filter>Исходные файлы</Filter>
+    </ClInclude>
+    <ClInclude Include="processing.h">
+      <Filter>Исходные файлы</Filter>
+    </ClInclude>
+    <ClInclude Include="sort.h">
+      <Filter>Исходные файлы</Filter>
+    </ClInclude>
+    <ClInclude Include="constants.h">
+ 
       <Filter>Исходные файлы</Filter>
     </ClInclude>
     <ClInclude Include="file_member.h">
@@ -49,8 +62,33 @@
     <ClInclude Include="filter.h">
       <Filter>Исходные файлы</Filter>
     </ClInclude>
+ 
     <ClInclude Include="Header.h">
       <Filter>Исходные файлы</Filter>
     </ClInclude>
+ 
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="process.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="sort.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="file_members.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="filter.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="data.txt">
+      <Filter>Исходные файлы</Filter>
+    </Text>
+ 
   </ItemGroup>
 </Project>

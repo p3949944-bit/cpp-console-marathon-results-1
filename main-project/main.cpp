@@ -6,6 +6,7 @@ using namespace std;
 #include "filter.h"
 #include "sort.h"
 #include "constants.h"
+#include "processing.h"
 
 void output_time(int hours, int minutes, int seconds)
 {
@@ -47,8 +48,12 @@ int main()
         {
             output(results[i]);
         }
-
-        /********** меню **********/
+        int best = process(results, size);
+         cout << "Лучшее время: "
+        << setfill('0') << setw(2) << best / 3600 << ':'
+        << setw(2) << best % 3600 / 60 << ':'
+        << setw(2) << best % 60 << endl;
+         
         bool (*check_function)(members_results*) = NULL;
         cout << "Выберите действие:\n";
         cout << "1) участники из клуба \"Спартак\"\n";
@@ -122,10 +127,12 @@ int main()
         {
             delete results[i];
         }
+        
     }
     catch (const char* error)
     {
         cout << error << '\n';
     }
+   
     return 0;
 }
