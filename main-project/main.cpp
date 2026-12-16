@@ -6,6 +6,7 @@ using namespace std;
 #include "filter.h"
 #include "sort.h"
 #include "constants.h"
+#include "processing.h"
 
 void output_time(int hours, int minutes, int seconds)
 {
@@ -16,17 +17,17 @@ void output_time(int hours, int minutes, int seconds)
 
 void output(members_results* element)
 {
-    cout << "ÐÐ¾Ð¼ÐµÑ€...........: " << element->number << '\n';
-    cout << "Ð£Ñ‡Ð°ÑÑ‚Ð½Ð¸Ðº........: " << element->member.last_name << " "
+    cout << "Íîìåð...........: " << element->number << '\n';
+    cout << "Ó÷àñòíèê........: " << element->member.last_name << " "
         << element->member.first_name[0] << ". "
         << element->member.middle_name[0] << ".\n";
-    cout << "ÐšÐ»ÑƒÐ±............: " << element->club << '\n';
-    cout << "Ð¡Ñ‚Ð°Ñ€Ñ‚...........: ";
+    cout << "Êëóá............: " << element->club << '\n';
+    cout << "Ñòàðò...........: ";
     output_time(element->start.hours, element->start.minutes, element->start.seconds);
-    cout << "Ð¤Ð¸Ð½Ð¸Ñˆ...........: ";
+    cout << "Ôèíèø...........: ";
     output_time(element->finish.hours, element->finish.minutes, element->finish.seconds);
     int result = get_result(element);
-    cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚.......: ";
+    cout << "Ðåçóëüòàò.......: ";
     output_time(result / 3600, result / 60 % 60, result % 60);
     cout << '\n';
 }
@@ -34,27 +35,31 @@ void output(members_results* element)
 int main()
 {
     setlocale(LC_ALL, "Russian");
-    cout << "Ð›Ð°Ð±Ð¾Ñ€Ð°Ñ‚Ð¾Ñ€Ð½Ð°Ñ Ñ€Ð°Ð±Ð¾Ñ‚Ð° â„–8. GIT\n";
-    cout << "Ð’Ð°Ñ€Ð¸Ð°Ð½Ñ‚ â„–1. Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ð¼Ð°Ñ€Ð°Ñ„Ð¾Ð½Ð°\n";
-    cout << "ÐÐ²Ñ‚Ð¾Ñ€: ÐŸÐ°Ð²ÐµÐ» ÐÑ€Ñ…Ð¸Ñ€ÐµÐµÐ²\n\n";
+    cout << "Ëàáîðàòîðíàÿ ðàáîòà ¹8. GIT\n";
+    cout << "Âàðèàíò ¹1. Ðåçóëüòàòû ìàðàôîíà\n";
+    cout << "Àâòîð: Ïàâåë Àðõèðååâ\n\n";
     members_results* results[MAX_FILE_ROWS_COUNT];
     int size;
     try
     {
         read("data.txt", results, size);
-        cout << "***** Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ð¼Ð°Ñ€Ð°Ñ„Ð¾Ð½Ð° *****\n\n";
+        cout << "***** Ðåçóëüòàòû ìàðàôîíà *****\n\n";
         for (int i = 0; i < size; i++)
         {
             output(results[i]);
         }
-
+        int best = process(results, size);
+         cout << "Ëó÷øåå âðåìÿ: "
+        << setfill('0') << setw(2) << best / 3600 << ':'
+        << setw(2) << best % 3600 / 60 << ':'
+        << setw(2) << best % 60 << endl;
          
         bool (*check_function)(members_results*) = NULL;
-        cout << "Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ðµ:\n";
-        cout << "1) ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ¸ Ð¸Ð· ÐºÐ»ÑƒÐ±Ð° \"Ð¡Ð¿Ð°Ñ€Ñ‚Ð°Ðº\"\n";
-        cout << "2) ÑƒÑ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ¸ Ñ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ð¾Ð¼ Ð»ÑƒÑ‡ÑˆÐµ 2:50:00\n";
-        cout << "3) ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°\n";
-        cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð½Ð¾Ð¼ÐµÑ€ Ð¿ÑƒÐ½ÐºÑ‚Ð°: ";
+        cout << "Âûáåðèòå äåéñòâèå:\n";
+        cout << "1) ó÷àñòíèêè èç êëóáà \"Ñïàðòàê\"\n";
+        cout << "2) ó÷àñòíèêè ñ ðåçóëüòàòîì ëó÷øå 2:50:00\n";
+        cout << "3) ñîðòèðîâêà\n";
+        cout << "Ââåäèòå íîìåð ïóíêòà: ";
         int item = 0;
         cin >> item;
         cout << '\n';
@@ -62,11 +67,11 @@ int main()
         {
         case 1:
             check_function = check_members_results_by_club;
-            cout << "***** Ð£Ñ‡Ð°ÑÑ‚Ð½Ð¸ÐºÐ¸ Ð¸Ð· ÐºÐ»ÑƒÐ±Ð° \"Ð¡Ð¿Ð°Ñ€Ñ‚Ð°Ðº\" *****\n\n";
+            cout << "***** Ó÷àñòíèêè èç êëóáà \"Ñïàðòàê\" *****\n\n";
             break;
         case 2:
             check_function = check_members_results_by_time;
-            cout << "***** Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð»ÑƒÑ‡ÑˆÐµ 2:50:00 *****\n\n";
+            cout << "***** Ðåçóëüòàò ëó÷øå 2:50:00 *****\n\n";
             break;
         case 3:
         {
@@ -74,30 +79,30 @@ int main()
             compare_function compare_functions[] = { compare_by_time, compare_by_club };
 
             int sort_item = 0;
-            cout << "ÐœÐµÑ‚Ð¾Ð´ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸:\n";
-            cout << "1) ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð¾Ð±Ð¼ÐµÐ½Ð¾Ð¼ (Bubble sort)\n";
-            cout << "2) Ð±Ñ‹ÑÑ‚Ñ€Ð°Ñ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° (Quick sort)\n";
-            cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð½Ð¾Ð¼ÐµÑ€: ";
+            cout << "Ìåòîä ñîðòèðîâêè:\n";
+            cout << "1) ñîðòèðîâêà îáìåíîì (Bubble sort)\n";
+            cout << "2) áûñòðàÿ ñîðòèðîâêà (Quick sort)\n";
+            cout << "Ââåäèòå íîìåð: ";
             cin >> sort_item;
 
             int compare_item = 0;
-            cout << "\nÐšÑ€Ð¸Ñ‚ÐµÑ€Ð¸Ð¹ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸:\n";
-            cout << "1) Ð¿Ð¾ Ð²Ð¾Ð·Ñ€Ð°ÑÑ‚Ð°Ð½Ð¸ÑŽ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð·Ð°Ð±ÐµÐ³Ð°\n";
-            cout << "2) Ð¿Ð¾ ÐºÐ»ÑƒÐ±Ñƒ, Ð·Ð°Ñ‚ÐµÐ¼ Ð¿Ð¾ Ñ„Ð°Ð¼Ð¸Ð»Ð¸Ð¸\n";
-            cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð½Ð¾Ð¼ÐµÑ€: ";
+            cout << "\nÊðèòåðèé ñîðòèðîâêè:\n";
+            cout << "1) ïî âîçðàñòàíèþ âðåìåíè çàáåãà\n";
+            cout << "2) ïî êëóáó, çàòåì ïî ôàìèëèè\n";
+            cout << "Ââåäèòå íîìåð: ";
             cin >> compare_item;
             cout << '\n';
 
             if (sort_item < 1 || sort_item > 2 || compare_item < 1 || compare_item > 2)
             {
-                cout << "ÐÐµÑ‚ Ñ‚Ð°ÐºÐ¾Ð³Ð¾ Ð¿ÑƒÐ½ÐºÑ‚Ð° Ð¼ÐµÐ½ÑŽ\n";
+                cout << "Íåò òàêîãî ïóíêòà ìåíþ\n";
                 break;
             }
             sort_function sort = sort_functions[sort_item - 1];
             compare_function compare = compare_functions[compare_item - 1];
             sort(results, size, compare);
 
-            cout << "***** ÐžÑ‚ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¹ ÑÐ¿Ð¸ÑÐ¾Ðº *****\n\n";
+            cout << "***** Îòñîðòèðîâàííûé ñïèñîê *****\n\n";
             for (int i = 0; i < size; i++)
             {
                 output(results[i]);
@@ -105,7 +110,7 @@ int main()
             break;
         }
         default:
-            cout << "ÐÐµÑ‚ Ñ‚Ð°ÐºÐ¾Ð³Ð¾ Ð¿ÑƒÐ½ÐºÑ‚Ð° Ð¼ÐµÐ½ÑŽ\n";
+            cout << "Íåò òàêîãî ïóíêòà ìåíþ\n";
         }
         if (check_function)
         {
@@ -122,10 +127,12 @@ int main()
         {
             delete results[i];
         }
+        
     }
     catch (const char* error)
     {
         cout << error << '\n';
     }
+   
     return 0;
 }
